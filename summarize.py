@@ -14,10 +14,27 @@ for page in reader.pages:
 
 client = genai.Client()
 
-response = client.models.generate_content(
-    model = "gemini-3.5-flash-lite",
-    contents = "Summarize this lesson clearly for a student:\n\n " + full_text
 
-)
 
-print(response.text)
+def user():
+    user_input = input("enter your question: (for terminate press q)").lower().strip()
+    
+    while user_input != 'q':
+        response = client.models.generate_content(
+                model = "gemini-3.5-flash-lite",
+                contents = f"""You are a polite study assistant. Answer the question using ONLY the lesson text below. If the answer is not in the lesson, say: "This is not covered in the lesson." Keep the answer short and clear, in the same language as the question.
+
+                                            Lesson:
+                                            {full_text}
+
+                                            Question: {user_input}"""
+                )
+
+        print(response.text)
+        user_input = input("enter your question: (for terminate press q)").lower().strip()
+        
+
+def  main():
+    user()
+if __name__ == '__main__':
+    main()

@@ -1,2 +1,6 @@
 .env
 venv/
+lesson.pdf
+summary.txt
+tempCodeRunnerFile.py
+__pycache__/
