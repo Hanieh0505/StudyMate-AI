@@ -29,17 +29,19 @@ def user():
                 )
 
         questions = json.loads(response.text)
-
-        for q in questions:
-            print(q["question"])
+        score = 0
+        for i, q in enumerate(questions, start=1):
+            print(i,q["question"])
             for number, option in enumerate(q["options"], start=1):
                     print(number, option)
             user_number = int(input("Enter your answer number: "))
             chosen = q["options"][user_number - 1]
             if chosen == q["answer"]:
                 print("Correct!")
+                score += 1
             else:
                 print(f"Incorrect. The correct answer is: {q['answer']}")
+        print(f'Your score is : {score}/{len(questions)}')
 
 
 def main():
