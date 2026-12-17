@@ -1,6 +1,6 @@
 # StudyMate AI 📚
 
-An AI study assistant that turns a lesson PDF into a clear summary, answers questions grounded in the lesson, and generates practice quiz questions.
+An AI study assistant that turns a lesson PDF into a clear summary, answers questions grounded in the lesson with conversation memory, and generates practice quiz questions with a final score.
 
 > **Status:** In progress — Phase 1 (core features working in the terminal)
 
@@ -11,8 +11,8 @@ As a computer engineering student, I often need to turn long lesson PDFs into st
 ## What works today
 
 - **Summarize** — reads a lesson PDF and generates a structured summary
-- **Ask** — answers your questions using only the lesson text, and says so when the answer is not covered in the lesson
-- **Quiz** — generates 5 multiple-choice practice questions as structured JSON and checks your answers
+- **Ask** — answers your questions using only the lesson text, says so when the answer is not covered, and remembers the conversation so follow-up questions work
+- **Quiz** — generates 5 multiple-choice practice questions as structured JSON, numbers them, checks your answers, and shows your final score
 
 ## Roadmap
 
@@ -22,7 +22,9 @@ As a computer engineering student, I often need to turn long lesson PDFs into st
 - [x] Generate a structured summary
 - [x] Answer questions grounded in the lesson text
 - [x] Generate multiple-choice practice questions (structured JSON output)
-- [ ] Quiz score and clearer per-question feedback
+- [x] Quiz question numbering and final score
+- [x] Conversation memory with role-labelled history and a system instruction
+- [ ] Memory summarization so long chats fit the context window
 - [ ] Flashcards
 - [ ] Add RAG with chunking and embeddings for large documents
 - [ ] Deploy as a web app
@@ -38,7 +40,7 @@ As a computer engineering student, I often need to turn long lesson PDFs into st
 
 ```bash
 python -m venv venv
-venv\Scripts\activate        # Windows
+venv\\Scripts\\activate        # Windows
 pip install google-genai python-dotenv pypdf
 ```
 
@@ -62,3 +64,4 @@ python quiz.py        # practice questions from the lesson
 - Why secrets live in `.env`, not in code
 - Prompt design: grounding answers in a document, and asking for structured JSON output
 - Parsing and using structured model output in a real program
+- Conversation memory: role-labelled history, system instructions, and context limits
