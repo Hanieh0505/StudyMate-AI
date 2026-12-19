@@ -20,6 +20,16 @@ config = types.GenerateContentConfig(
     system_instruction="You are a polite study assistant. Answer using ONLY the lesson text given. If the answer is not in the lesson, say: This is not covered in the lesson. Keep answers short and clear, in the same language as the question."
 )
 
+def summarize_history(history):
+    response = client.models.generate_content(
+        model = "gemini-3.5-flash-lite",
+        contents= history + [types.Content(role="user", parts=[
+            types.Part(text="Summarize this conversation briefly.")
+        ])]
+
+    )
+    return response.text
+    
 def user():
     user_input = input("enter your question: (for terminate press q)").lower().strip()
     history = []
@@ -41,6 +51,10 @@ def user():
         print(response.text)
         user_input = input("enter your question: (for terminate press q)").lower().strip()
         history.append(types.Content(role='model', parts=[types.Part(text=response.text)]))
+        if len(history) >= 6:
+            summary = summarize_history(history[1:])
+            history = [history[0], types.Content(role="user", parts=[types.Part(text=f"Summary so far:{summary}")])]
+            
 
 def  main():
     user()
